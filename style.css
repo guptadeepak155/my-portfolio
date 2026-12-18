@@ -964,3 +964,16 @@ button {
     }
 
 }
+/* NAVBAR LOGO */
+
+.navbar-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.navbar-logo:hover {
+    transform: scale(1.1);
+}
