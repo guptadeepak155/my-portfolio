@@ -1,231 +1,257 @@
-/* =========================
-   DATA (SKILLS + PROJECTS)
-   ========================= */
-
 const SKILLS = [
-  { id: 'html', title: 'HTML & CSS', cat: 'frontend' },
-  { id: 'js', title: 'JavaScript', cat: 'frontend' },
-  { id: 'react', title: 'React', cat: 'frontend' },
-  { id: 'node', title: 'Node.js', cat: 'backend' },
-  { id: 'mongo', title: 'MongoDB', cat: 'backend' },
-  { id: 'vscode', title: 'VS Code', cat: 'tools' },
-  { id: 'git', title: 'GitHub', cat: 'tools' }
+  { name: "HTML5", category: "frontend", icon: "H" },
+  { name: "CSS3", category: "frontend", icon: "C" },
+  { name: "JavaScript", category: "frontend", icon: "JS" },
+  { name: "React", category: "frontend", icon: "R" },
+  { name: "Python", category: "backend", icon: "Py" },
+  { name: "Node.js", category: "backend", icon: "N" },
+  { name: "MongoDB", category: "backend", icon: "DB" },
+  { name: "GitHub", category: "tools", icon: "G" },
+  { name: "VS Code", category: "tools", icon: "VS" },
+  { name: "Content Moderation", category: "professional", icon: "CM" },
+  { name: "Policy Compliance", category: "professional", icon: "PC" },
+  { name: "Quality Assurance", category: "professional", icon: "QA" },
+  { name: "Process Improvement", category: "professional", icon: "PI" }
 ];
 
 const PROJECTS = [
   {
-    title: 'Taste Heaven',
-    desc: 'Full-stack restaurant app',
-    img: 'image/download.jpg',
-    demo: 'https://guptadeepak155.github.io/taste-Heaven/',
-    repo: 'https://github.com/guptadeepak155/taste-Heaven.git'
+    title: "Taste Heaven",
+    category: "WEB PROJECT",
+    description: "A restaurant-themed website with a user-friendly interface.",
+    image: "image/download.jpg",
+    technologies: ["Web Development", "Responsive UI"],
+    demo: "https://guptadeepak155.github.io/taste-Heaven/",
+    github: "https://github.com/guptadeepak155/taste-Heaven.git"
   },
   {
-    title: 'Ramji Fruit & Veggie Shop',
-    desc: 'E-Commerce app',
-    img: 'image/ChatGPT Image Nov 17, 2025, 01_59_12 PM.png',
-    demo: 'https://guptadeepak155.github.io/Ramji-Fruit-Veggie-Shop/',
-    repo: 'https://github.com/guptadeepak155/Ramji-Fruit-Veggie-Shop.git'
-  },
-  {
-    title: 'Society Management',
-    desc: 'PHP & MySQL app',
-    img: 'image/society.png',
-    demo: 'https://guptadeepak155.github.io/Society-Management-System/',
-    repo: 'https://github.com/guptadeepak155/Society-Management-System.git'
+    title: "Ramji Fruit & Veggie Shop",
+    category: "E-COMMERCE PROJECT",
+    description: "An online fruit and vegetable shop project focused on usability.",
+    image: "image/ChatGPT Image Nov 17, 2025, 01_59_12 PM.png",
+    technologies: ["E-Commerce", "Web Development"],
+    demo: "https://guptadeepak155.github.io/Ramji-Fruit-Veggie-Shop/",
+    github: "https://github.com/guptadeepak155/Ramji-Fruit-Veggie-Shop.git"
   }
 ];
 
-/* =========================
-   HELPERS
-   ========================= */
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-}
+document.addEventListener("DOMContentLoaded", () => {
 
-/* =========================
-   TYPING EFFECT (custom)
-   ========================= */
-function typeLines(el, lines, speed = 40, pause = 1200) {
-  let li = 0, pos = 0, forward = true;
-  function step() {
-    const current = lines[li];
-    if (forward) {
-      pos++;
-      el.textContent = current.slice(0, pos);
-      if (pos === current.length) {
-        forward = false;
-        setTimeout(step, pause);
-        return;
-      }
-    } else {
-      pos--;
-      el.textContent = current.slice(0, pos);
-      if (pos === 0) {
-        forward = true;
-        li = (li + 1) % lines.length;
-      }
-    }
-    setTimeout(step, speed);
-  }
-  step();
-}
-
-/* =========================
-   RENDER SKILLS
-   ========================= */
-function renderSkills(filter = 'all') {
-  const grid = document.getElementById('skillsGrid');
-  if (!grid) return;
-  grid.innerHTML = SKILLS
-    .filter(skill => filter === 'all' || skill.cat === filter)
-    .map(s => `<div class="skill-card reveal">${escapeHtml(s.title)}</div>`)
-    .join('');
-}
-
-/* =========================
-   RENDER PROJECTS (with tilt attr)
-   ========================= */
-function renderProjects() {
-  const grid = document.getElementById('projectsGrid');
-  if (!grid) return;
-  grid.innerHTML = PROJECTS.map(p => `
-    <article class="project-card reveal" data-tilt data-tilt-max="12" data-tilt-scale="1.02">
-      <div class="project-thumb-wrapper">
-        <img src="${p.img}" alt="${escapeHtml(p.title)}" class="project-thumb" />
-      </div>
-      <div class="project-title">${escapeHtml(p.title)}</div>
-      <div class="project-desc">${escapeHtml(p.desc)}</div>
-      <div class="project-links">
-        <a class="tiny-link" href="${p.demo}" target="_blank" rel="noopener">Live</a>
-        <a class="tiny-link" href="${p.repo}" target="_blank" rel="noopener">Repo</a>
-      </div>
-    </article>
-  `).join('');
-}
-
-/* =========================
-   CONTACT HANDLER
-   ========================= */
-function handleContact(e) {
-  e.preventDefault();
-  const name = document.getElementById('cname').value.trim();
-  const email = document.getElementById('cemail').value.trim();
-  const message = document.getElementById('cmessage').value.trim();
-  const msgEl = document.getElementById('formMsg');
-
-  if (!name || !email || !message) {
-    if (msgEl) { msgEl.textContent = 'Please complete all fields.'; }
-    return false;
-  }
-
-  if (msgEl) {
-    msgEl.textContent = 'Thanks — message captured locally (demo).';
-    msgEl.style.color = '#1b75d0';
-  }
-
-  // Clear
-  document.getElementById('cname').value = '';
-  document.getElementById('cemail').value = '';
-  document.getElementById('cmessage').value = '';
-  return false;
-}
-
-/* =========================
-   REVEAL ON SCROLL (IntersectionObserver)
-   ========================= */
-function initReveals() {
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        // keep visible
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-  // also observe dynamically added reveal children (skill/project cards)
-  document.querySelectorAll('.skill-card, .project-card').forEach(el => {
-    if (!el.classList.contains('reveal')) el.classList.add('reveal');
-    obs.observe(el);
+  // Copyright year
+  document.querySelectorAll("#year").forEach(el => {
+    el.textContent = new Date().getFullYear();
   });
-}
 
-/* =========================
-   INIT TILT (VanillaTilt)
-   ========================= */
-function initTilt() {
-  if (window.VanillaTilt) {
-    const tiltEls = document.querySelectorAll('[data-tilt]');
-    VanillaTilt.init(tiltEls, {
-      max: 12,
-      speed: 400,
-      glare: false,
-      scale: 1.02,
-      easing: "cubic-bezier(.03,.98,.52,.99)"
+  // Mobile navigation
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".nav-links");
+
+  function closeMenu() {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.textContent = "☰";
+  }
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "✕" : "☰";
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeMenu();
     });
   }
-}
 
-/* =========================
-   PAGE INIT
-   ========================= */
-document.addEventListener('DOMContentLoaded', () => {
-  // loader: hide later on window.load
-  const loader = document.getElementById('site-loader');
+  // Skills
+  const skillsGrid = document.getElementById("skillsGrid");
 
-  // typed lines
-  const typedEl = document.getElementById('typed-line');
-  if (typedEl) {
-    const lines = [
-      'I build responsive web apps with MERN.',
-      'Frontend UI, backend APIs, and full-stack projects.',
-      'Learning Flutter • Passionate about clean code.'
-    ];
-    typeLines(typedEl, lines, 36, 1200);
+  function renderSkills(filter = "all") {
+    if (!skillsGrid) return;
+
+    skillsGrid.replaceChildren();
+
+    SKILLS.filter(skill =>
+      filter === "all" || skill.category === filter
+    ).forEach(skill => {
+      const card = document.createElement("div");
+      card.className = "skill-card";
+
+      const icon = document.createElement("div");
+      icon.className = "skill-icon";
+      icon.textContent = skill.icon;
+
+      const title = document.createElement("h3");
+      title.textContent = skill.name;
+
+      card.append(icon, title);
+      skillsGrid.appendChild(card);
+    });
   }
 
-  // render content
   renderSkills();
-  renderProjects();
 
-  // set year
-  const yearSpan = document.getElementById('year');
-  if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      });
 
-  // chips
-  document.querySelectorAll('.chip').forEach(chip => {
-    chip.addEventListener('click', e => {
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      e.currentTarget.classList.add('active');
-      const filter = e.currentTarget.dataset.filter || 'all';
-      renderSkills(filter);
-      // re-init reveals for new elements
-      setTimeout(initReveals, 100);
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+      renderSkills(button.dataset.filter);
     });
   });
 
-  // smooth nav active state
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', (ev) => {
-      // small delay to allow scroll behavior; mobile: collapse nav not implemented
-      setTimeout(() => {
-        document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
-        ev.currentTarget.classList.add('active');
-      }, 300);
+  // Projects
+  const projectsGrid = document.getElementById("projectsGrid");
+
+  if (projectsGrid) {
+    PROJECTS.forEach(project => {
+      const card = document.createElement("article");
+      card.className = "project-card";
+
+      const imageBox = document.createElement("div");
+      imageBox.className = "project-image";
+
+      const image = document.createElement("img");
+      image.src = project.image;
+      image.alt = project.title + " preview";
+      image.loading = "lazy";
+      imageBox.appendChild(image);
+
+      const content = document.createElement("div");
+      content.className = "project-content";
+
+      const category = document.createElement("span");
+      category.className = "project-category";
+      category.textContent = project.category;
+
+      const title = document.createElement("h3");
+      title.textContent = project.title;
+
+      const description = document.createElement("p");
+      description.textContent = project.description;
+
+      const techBox = document.createElement("div");
+      techBox.className = "project-tech";
+
+      project.technologies.forEach(tech => {
+        const tag = document.createElement("span");
+        tag.textContent = tech;
+        techBox.appendChild(tag);
+      });
+
+      const links = document.createElement("div");
+      links.className = "project-links";
+
+      const demo = document.createElement("a");
+      demo.href = project.demo;
+      demo.target = "_blank";
+      demo.rel = "noopener noreferrer";
+      demo.textContent = "Live Demo ↗";
+
+      const repo = document.createElement("a");
+      repo.href = project.github;
+      repo.target = "_blank";
+      repo.rel = "noopener noreferrer";
+      repo.textContent = "Source Code ↗";
+
+      links.append(demo, repo);
+      content.append(category, title, description, techBox, links);
+      card.append(imageBox, content);
+      projectsGrid.appendChild(card);
     });
-  });
+  }
 
-  // initialize reveals and tilt (after a short delay so elements exist)
-  setTimeout(() => {
-    initReveals();
-    initTilt();
-  }, 120);
+  // Contact form
+  const contactForm = document.getElementById("contactForm");
 
-  // hide loader on full load
-  window.addEventListener('load', () => {
-    if (loader) loader.classList.add('hidden');
-  });
+  if (contactForm) {
+    contactForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!contactForm.reportValidity()) return;
+
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const subject = document.getElementById("contactSubject").value.trim();
+      const message = document.getElementById("contactMessage").value.trim();
+
+      if (!name || !email || !subject || !message) return;
+
+      const body =
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+
+      const url =
+        "mailto:deepakgupta15505@gmail.com" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      document.getElementById("contactStatus").textContent =
+        "Your email application will open. Please send the message there.";
+
+      window.location.href = url;
+    });
+  }
+
+  // Back to top
+  const backToTop = document.getElementById("backToTop");
+
+  if (backToTop) {
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("show", window.scrollY > 450);
+    }, { passive: true });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Typing animation
+  const typing = document.getElementById("typing-text");
+
+  if (typing) {
+    const roles = [
+      "Web Developer",
+      "Python Enthusiast",
+      "IT Graduate",
+      "Trust & Safety Professional"
+    ];
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let role = 0;
+      let position = 0;
+      let deleting = false;
+
+      function animate() {
+        const text = roles[role];
+        position += deleting ? -1 : 1;
+        typing.textContent = text.slice(0, position);
+
+        let delay = deleting ? 45 : 90;
+
+        if (!deleting && position === text.length) {
+          deleting = true;
+          delay = 1500;
+        }
+
+        if (deleting && position === 0) {
+          deleting = false;
+          role = (role + 1) % roles.length;
+          delay = 350;
+        }
+
+        setTimeout(animate, delay);
+      }
+
+      animate();
+    }
+  }
 });
