@@ -1,31 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Feedback Form</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback | Deepak Gupta</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <style>
+    .feedback-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 60px 20px;
+      background: radial-gradient(
+        circle at top right,
+        rgba(0,212,255,.12),
+        transparent 40%
+      ), #080d19;
+    }
+
+    .feedback-container {
+      width: 100%;
+      max-width: 650px;
+      background: #121d30;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 20px;
+      padding: 40px;
+    }
+
+    .feedback-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .feedback-header h1 {
+      font-size: 34px;
+      margin: 12px 0;
+    }
+
+    .feedback-header p {
+      color: #a0aec4;
+    }
+
+    .feedback-form {
+      display: grid;
+      gap: 20px;
+    }
+
+    .feedback-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .feedback-group input,
+    .feedback-group select,
+    .feedback-group textarea {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #0b1424;
+      color: white;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 9px;
+    }
+
+    .feedback-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .feedback-group input:focus,
+    .feedback-group select:focus,
+    .feedback-group textarea:focus {
+      outline: 2px solid #00d4ff;
+    }
+
+    .rating-options {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .rating-options label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #1b2b43;
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 10px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .feedback-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .feedback-buttons > * {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .feedback-message {
+      color: #00d4ff;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+
+    .feedback-footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #a0aec4;
+      font-size: 12px;
+    }
+
+    @media(max-width:550px) {
+      .feedback-container {
+        padding: 25px 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="form-container">
-  <h1>Feedback Form</h1>
-  <form id="feedbackForm">
-    <input type="text" id="name" placeholder="Name" required>
-    <input type="text" id="phoneNumber" placeholder="Phone Number" required>
-    <input type="email" id="email" placeholder="Email" required>
-    <textarea id="feedback" placeholder="Feedback" required></textarea>
-      <button  class="back-btn" onclick="window.location.href='index.html'" type="button">Back</button>
-    <button type="submit">Submit</button>
-  </form>
-  <div id="responseMessage"></div>
-</div>
+
+<main class="feedback-page">
+  <div class="feedback-container">
+
+    <div class="feedback-header">
+      <span class="eyebrow">YOUR OPINION MATTERS</span>
+      <h1>Share Your Feedback</h1>
+      <p>Help me improve my portfolio and projects.</p>
+    </div>
+
+    <form id="feedbackForm" class="feedback-form">
+
+      <div class="feedback-group">
+        <label for="feedbackName">Your Name *</label>
+        <input id="feedbackName" type="text" required maxlength="100">
+      </div>
+
+      <div class="feedback-group">
+        <label for="feedbackEmail">Email Address *</label>
+        <input id="feedbackEmail" type="email" required maxlength="254">
+      </div>
+
+      <div class="feedback-group">
+        <label for="feedbackCategory">Feedback Category *</label>
+        <select id="feedbackCategory" required>
+          <option value="">Select category</option>
+          <option>Website Design</option>
+          <option>User Experience</option>
+          <option>Projects</option>
+          <option>Suggestions</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <fieldset class="feedback-group"
+                style="border:0;padding:0">
+        <legend style="margin-bottom:10px;font-weight:600">
+          Rate My Portfolio *
+        </legend>
+
+        <div class="rating-options">
+          <label><input type="radio" name="rating" value="1" required>1</label>
+          <label><input type="radio" name="rating" value="2">2</label>
+          <label><input type="radio" name="rating" value="3">3</label>
+          <label><input type="radio" name="rating" value="4">4</label>
+          <label><input type="radio" name="rating" value="5">5</label>
+        </div>
+      </fieldset>
+
+      <div class="feedback-group">
+        <label for="feedbackText">Your Feedback *</label>
+        <textarea id="feedbackText"
+                  placeholder="What did you like? What can I improve?"
+                  maxlength="3000" required></textarea>
+      </div>
+
+      <div class="feedback-buttons">
+        <button class="btn btn-primary" type="submit">
+          Compose Feedback ↗
+        </button>
+
+        <a class="btn btn-outline" href="index.html">
+          ← Back to Portfolio
+        </a>
+      </div>
+
+    </form>
+
+    <p id="feedbackStatus" class="feedback-message"
+       aria-live="polite"></p>
+
+    <div class="feedback-footer">
+      © <span id="feedbackYear"></span> Deepak Gupta
+    </div>
+
+  </div>
+</main>
 
 <script>
-document.getElementById('feedbackForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  document.getElementById('responseMessage').textContent = "Thank you! We will contact you soon.";
-  this.reset();
-});
+  document.getElementById("feedbackYear").textContent =
+    new Date().getFullYear();
+
+  document.getElementById("feedbackForm")
+    .addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (!this.reportValidity()) return;
+
+      const name =
+        document.getElementById("feedbackName").value.trim();
+
+      const email =
+        document.getElementById("feedbackEmail").value.trim();
+
+      const category =
+        document.getElementById("feedbackCategory").value;
+
+      const rating =
+        document.querySelector('input[name="rating"]:checked');
+
+      const feedback =
+        document.getElementById("feedbackText").value.trim();
+
+      if (!name || !email || !category || !rating || !feedback) {
+        document.getElementById("feedbackStatus").textContent =
+          "Please complete all required fields.";
+        return;
+      }
+
+      const subject = "Portfolio Feedback - " + category;
+
+      const body =
+        `Name: ${name}\n` +
+        `Email: ${email}\n` +
+        `Category: ${category}\n` +
+        `Rating: ${rating.value}/5\n\n` +
+        `Feedback:\n${feedback}`;
+
+      document.getElementById("feedbackStatus").textContent =
+        "Opening your email application. Please send the feedback there.";
+
+      window.location.href =
+        "mailto:deepakgupta15505@gmail.com" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+    });
 </script>
+
 </body>
 </html>
